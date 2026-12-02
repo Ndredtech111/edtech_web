@@ -33,6 +33,18 @@ document.addEventListener("DOMContentLoaded", () => {
   canonical.href = `https://ndredtech.com/course-details.html?course=${course.id}`;
   document.head.appendChild(canonical);
 
+  // Structured data so search engines understand this is a course.
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: `${course.name} Training`,
+    description: course.description,
+    provider: { "@type": "EducationalOrganization", name: "NDR EdTech", url: "https://ndredtech.com/" }
+  });
+  document.head.appendChild(ld);
+
   renderCourse(course);
 });
 
