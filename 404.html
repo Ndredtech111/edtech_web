@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Page Not Found | NDR EdTech</title>
+<script>
+  // Send links from the previous website (still listed in search results) to the matching page.
+  (function () {
+    var path = location.pathname.toLowerCase();
+    var rules = [
+      [/interview|blog/, "https://blog.ndredtech.com/"],
+      [/about/, "/about.html"],
+      [/contact/, "/contact.html"],
+      [/course|training/, "/courses.html"]
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i][0].test(path)) {
+        location.replace(rules[i][1]);
+        return;
+      }
+    }
+  })();
+</script>
+<style>
+  body { font-family: system-ui, sans-serif; text-align: center; padding: 80px 20px; }
+  a { margin: 0 10px; }
+</style>
+</head>
+<body>
+  <h1>Page Not Found</h1>
+  <p>This page has moved or no longer exists.</p>
+  <p>
+    <a href="/index.html">Home</a>
+    <a href="/courses.html">Courses</a>
+    <a href="https://blog.ndredtech.com/">Interview Questions</a>
+    <a href="/contact.html">Contact Us</a>
+  </p>
+</body>
+</html>

@@ -9,6 +9,13 @@
 document.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
   const courseId = params.get("course");
+
+  // No course chosen (e.g. a search result for the bare page): show the course list.
+  if (!courseId) {
+    window.location.replace("courses.html");
+    return;
+  }
+
   const course = courses.find((c) => c.id === courseId);
 
   if (!course) {
