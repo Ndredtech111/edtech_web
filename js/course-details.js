@@ -27,6 +27,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute("content", course.description);
 
+  // Give each course its own address so search engines can list it separately.
+  const canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = `https://ndredtech.com/course-details.html?course=${course.id}`;
+  document.head.appendChild(canonical);
+
   renderCourse(course);
 });
 
